@@ -15,6 +15,15 @@ const T = {
   glass: "rgba(245,240,232,0.06)",
 };
 
+/* Asset URLs */
+const ASSETS = {
+  heroBg: "https://d2xsxph8kpxj0f.cloudfront.net/310519663088867859/gnRNKYCbGeWdDcoDSQYfpm/hero-bg-philosophical-Q3JTvTCo8DDquyNKFXnVZi.webp",
+  aboutBg: "https://d2xsxph8kpxj0f.cloudfront.net/310519663088867859/gnRNKYCbGeWdDcoDSQYfpm/about-section-bg-YQELNvZwPe9Ttr883AEauo.webp",
+  worksBg: "https://d2xsxph8kpxj0f.cloudfront.net/310519663088867859/gnRNKYCbGeWdDcoDSQYfpm/works-section-pattern-ANWrvN8VbMVQXfYTqQHyV2.webp",
+  researchBg: "https://d2xsxph8kpxj0f.cloudfront.net/310519663088867859/gnRNKYCbGeWdDcoDSQYfpm/research-section-bg-V2BwYrM24vib4Ues2esjJ3.webp",
+  wisdomBg: "https://d2xsxph8kpxj0f.cloudfront.net/310519663088867859/gnRNKYCbGeWdDcoDSQYfpm/wisdom-wall-texture-CF94k7aZLCvWERaNvLAFc3.webp",
+};
+
 /* ─────────────────────────────────────────────
    GLOBAL STYLES
 ───────────────────────────────────────────── */
@@ -41,11 +50,13 @@ const GlobalStyle = () => (
       color: var(--ivory);
       font-family: 'Cormorant Garamond', Georgia, serif;
       overflow-x: hidden;
+      line-height: 1.6;
     }
 
-    ::-webkit-scrollbar { width: 5px; }
-    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: rgba(201,168,76,.05); }
     ::-webkit-scrollbar-thumb { background: var(--goldD); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
 
     ::selection { background: var(--goldD); color: var(--ivory); }
 
@@ -60,7 +71,7 @@ const GlobalStyle = () => (
       bottom: -2px; left: 0;
       width: 0; height: 1px;
       background: var(--gold);
-      transition: width .4s ease;
+      transition: width .4s cubic-bezier(.25,.46,.45,.94);
     }
     .auline:hover::after { width: 100%; }
 
@@ -82,6 +93,9 @@ const GlobalStyle = () => (
       letter-spacing: .22em;
       text-transform: uppercase;
       color: var(--gold);
+      font-weight: 600;
+      position: relative;
+      display: inline-block;
     }
 
     .divider {
@@ -89,14 +103,20 @@ const GlobalStyle = () => (
       height: 1px;
       background: linear-gradient(90deg, transparent, var(--gold), transparent);
       margin: 1rem auto;
+      animation: shimmer-line 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer-line {
+      0%, 100% { opacity: .6; }
+      50% { opacity: 1; }
     }
 
     .card-hover {
-      transition: transform .35s ease, box-shadow .35s ease;
+      transition: transform .35s cubic-bezier(.25,.46,.45,.94), box-shadow .35s ease;
     }
     .card-hover:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 20px 48px rgba(201,168,76,0.14);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 56px rgba(201,168,76,0.18);
     }
 
     .bn { font-family: 'Noto Serif Bengali', serif; }
@@ -106,21 +126,19 @@ const GlobalStyle = () => (
       to { transform: translateX(-50%); }
     }
 
-    .bg-grid {
-      background-image:
-        linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
-      background-size: 60px 60px;
-    }
-
     @keyframes pulse-glow {
       0%,100% { opacity: .4; transform: scale(1); }
       50% { opacity: .7; transform: scale(1.08); }
     }
 
+    @keyframes float-up {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
     .tab-active {
       color: var(--gold) !important;
-      border-bottom: 1px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
     }
 
     .quote-mark {
@@ -129,6 +147,7 @@ const GlobalStyle = () => (
       vertical-align: -.35em;
       color: var(--goldD);
       font-family: 'Cinzel', serif;
+      opacity: .8;
     }
 
     .nav-link {
@@ -138,8 +157,9 @@ const GlobalStyle = () => (
       text-transform: uppercase;
       color: var(--marble);
       text-decoration: none;
-      transition: color .25s;
+      transition: color .25s cubic-bezier(.25,.46,.45,.94);
       cursor: pointer;
+      position: relative;
     }
     .nav-link:hover { color: var(--gold); }
 
@@ -160,9 +180,55 @@ const GlobalStyle = () => (
       animation: shimmer 4s linear infinite;
     }
 
+    .btn-primary {
+      font-family: 'Cinzel', serif;
+      font-size: .72rem;
+      letter-spacing: .18em;
+      text-decoration: none;
+      padding: .95rem 2.8rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 700;
+      transition: all .3s cubic-bezier(.25,.46,.45,.94);
+      cursor: pointer;
+      border: none;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: var(--goldL);
+      transition: left .3s cubic-bezier(.25,.46,.45,.94);
+      z-index: -1;
+    }
+    .btn-primary:hover::before { left: 0; }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 32px rgba(201,168,76,.3);
+    }
+
+    .bg-image-overlay {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+    .bg-image-overlay::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(13,12,10,.65);
+      z-index: 1;
+    }
+
     @media (max-width: 768px) {
       .sec-title { font-size: clamp(.9rem, 2vw, 1.3rem); }
       .nav-link { font-size: .55rem; gap: 1rem; }
+      .btn-primary { padding: .8rem 2rem; font-size: .65rem; }
     }
   `}</style>
 );
@@ -254,16 +320,16 @@ const Nav = ({ active, setActive }: { active: string; setActive: (s: string) => 
       position: "fixed", top: 0, left: 0, right: 0, zIndex: 100,
       padding: "1.1rem 3rem",
       display: "flex", alignItems: "center", justifyContent: "space-between",
-      background: scrolled ? "rgba(13,12,10,.92)" : "transparent",
-      backdropFilter: scrolled ? "blur(14px)" : "none",
-      borderBottom: scrolled ? "1px solid rgba(201,168,76,.12)" : "none",
-      transition: "all .4s ease",
+      background: scrolled ? "rgba(13,12,10,.95)" : "transparent",
+      backdropFilter: scrolled ? "blur(18px)" : "none",
+      borderBottom: scrolled ? "1px solid rgba(201,168,76,.15)" : "none",
+      transition: "all .4s cubic-bezier(.25,.46,.45,.94)",
       flexWrap: "wrap",
       gap: "1rem",
     }}>
       <div style={{ display: "flex", flexDirection: "column", lineHeight: 1.1 }}>
         <span style={{ fontFamily: "'Cinzel', serif", fontSize: ".85rem",
-          color: T.gold, letterSpacing: ".18em" }}>DR. MD. SOWKOT</span>
+          color: T.gold, letterSpacing: ".18em", fontWeight: 600 }}>DR. MD. SOWKOT</span>
         <span style={{ fontFamily: "'Cormorant Garamond', serif", fontSize: ".7rem",
           color: T.marble, letterSpacing: ".28em", opacity: .7 }}>HOSSAIN</span>
       </div>
@@ -271,8 +337,9 @@ const Nav = ({ active, setActive }: { active: string; setActive: (s: string) => 
       <div style={{ display: "flex", gap: "2.4rem", alignItems: "center", flexWrap: "wrap" }}>
         {links.map(l => (
           <span key={l} className="nav-link"
-            style={{ borderBottom: active === l ? `1px solid ${T.gold}` : "1px solid transparent",
-              color: active === l ? T.gold : undefined, paddingBottom: "2px" }}
+            style={{ borderBottom: active === l ? `2px solid ${T.gold}` : "2px solid transparent",
+              color: active === l ? T.gold : undefined, paddingBottom: "4px",
+              transition: "all .25s cubic-bezier(.25,.46,.45,.94)" }}
             onClick={() => {
               setActive(l);
               const el = document.getElementById(l.toLowerCase());
@@ -285,7 +352,7 @@ const Nav = ({ active, setActive }: { active: string; setActive: (s: string) => 
 };
 
 /* ─────────────────────────────────────────────
-   HERO
+   HERO SECTION (PREMIUM)
 ───────────────────────────────────────────── */
 const Hero = () => {
   const [loaded, setLoaded] = useState(false);
@@ -295,64 +362,57 @@ const Hero = () => {
     <section id="home" style={{
       minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center",
       position: "relative", padding: "0 2rem", paddingTop: "80px",
+      backgroundImage: `url('${ASSETS.heroBg}')`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundAttachment: "fixed",
     }}>
-      <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
-        <div style={{ position: "absolute", right: "-10%", top: "10%", opacity: .05 }}>
+      <div style={{ position: "absolute", inset: 0, background: "rgba(13,12,10,.68)", zIndex: 0 }} />
+
+      <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none", zIndex: 1 }}>
+        <div style={{ position: "absolute", right: "-10%", top: "10%", opacity: .06 }}>
           <IslamicMedallion size={600} />
+        </div>
+        <div style={{ position: "absolute", left: "-8%", bottom: "-5%", opacity: .04 }}>
+          <IslamicMedallion size={500} />
         </div>
       </div>
 
-      <div style={{ maxWidth: 1100, width: "100%", margin: "0 auto" }}>
+      <div style={{ maxWidth: 1100, width: "100%", margin: "0 auto", position: "relative", zIndex: 2 }}>
         <div style={{
           display: "grid", gridTemplateColumns: "1fr 1fr", gap: "4rem",
-          alignItems: "center", position: "relative", zIndex: 10,
+          alignItems: "center", position: "relative",
         }}>
           {/* Left: Text */}
-          <div className="fade-in">
+          <div className="fade-in" style={{ animation: loaded ? "float-up .8s ease forwards" : "none" }}>
             <p style={{ fontFamily: "'Cinzel', serif", fontSize: ".7rem",
-              letterSpacing: ".22em", color: T.gold, marginBottom: "1rem" }}>
+              letterSpacing: ".22em", color: T.gold, marginBottom: "1rem", fontWeight: 600 }}>
               JAHANGIRNAGAR UNIVERSITY
             </p>
 
-            <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", marginBottom: "1.5rem", lineHeight: 1.1 }}>
-              Dr. Md. Sowkot Hossain
+            <h1 style={{ fontSize: "clamp(2rem, 5vw, 3.4rem)", marginBottom: "1.5rem", lineHeight: 1.05,
+              fontWeight: 700, letterSpacing: "-.02em" }}>
+              Dr. Md. Sowkot<br />Hossain
             </h1>
 
-            <p className="bn" style={{ fontSize: "1.15rem", marginBottom: "2rem", color: T.marble }}>
+            <p className="bn" style={{ fontSize: "1.2rem", marginBottom: "2rem", color: T.marble,
+              fontWeight: 400, letterSpacing: ".02em" }}>
               ড. মো. সওকত হোসেন
             </p>
 
             <div className="divider" />
 
-            <p className="bn" style={{ maxWidth: 680, fontSize: "1.05rem", lineHeight: 1.8, color: T.marble, marginBottom: "2rem" }}>
+            <p className="bn" style={{ maxWidth: 680, fontSize: "1.08rem", lineHeight: 1.85, color: T.marble,
+              marginBottom: "2rem", fontWeight: 400 }}>
               দর্শন কোনো মতবাদ নয়—এটি মানুষের আত্মাকে শুদ্ধ করার একটি দীর্ঘ অনুশীলন।
             </p>
 
-            <p className="bn" style={{ fontSize: "0.95rem", lineHeight: 1.7, color: T.goldD, fontStyle: "italic", marginBottom: "2rem" }}>
+            <p style={{ fontSize: "0.98rem", lineHeight: 1.8, color: T.goldD, fontStyle: "italic",
+              marginBottom: "2.5rem", fontWeight: 300, letterSpacing: ".01em" }}>
               "Philosophy is not to own truth, but to live in devotion to wisdom."
             </p>
 
-            <a href="#about" style={{
-              display: "inline-block",
-              fontFamily: "'Cinzel', serif", fontSize: ".72rem",
-              letterSpacing: ".18em", textDecoration: "none",
-              padding: ".9rem 2.5rem",
-              background: T.gold, color: T.ink, fontWeight: 700,
-              transition: "all .3s",
-              cursor: "pointer",
-            }}
-              onMouseEnter={e => {
-                const target = e.target as HTMLAnchorElement;
-                target.style.background = T.goldL;
-                target.style.transform = "translateY(-2px)";
-                target.style.boxShadow = `0 8px 28px rgba(201,168,76,.3)`;
-              }}
-              onMouseLeave={e => {
-                const target = e.target as HTMLAnchorElement;
-                target.style.background = T.gold;
-                target.style.transform = "none";
-                target.style.boxShadow = "none";
-              }}>
+            <a href="#about" className="btn-primary">
               EXPLORE
             </a>
           </div>
@@ -360,31 +420,33 @@ const Hero = () => {
           {/* Right: Portrait */}
           <div className="fade-in" style={{
             display: "flex", flexDirection: "column", gap: "1.5rem", alignItems: "center",
+            animation: loaded ? "float-up .8s ease forwards .2s both" : "none",
           }}>
             <div style={{
-              width: 280, height: 340,
+              width: 300, height: 360,
               background: `linear-gradient(135deg, #1a1814 0%, #2a2218 50%, #1a1814 100%)`,
               position: "relative", overflow: "hidden",
-              border: `1px solid rgba(201,168,76,.2)`,
+              border: `2px solid rgba(201,168,76,.25)`,
+              boxShadow: "0 32px 64px rgba(0,0,0,.4)",
             }}>
               <div style={{
                 position: "absolute", inset: 0,
                 backgroundImage: `
-                  radial-gradient(ellipse 120px 140px at 50% 38%, rgba(201,168,76,.07) 0%, transparent 70%),
+                  radial-gradient(ellipse 120px 140px at 50% 38%, rgba(201,168,76,.08) 0%, transparent 70%),
                   radial-gradient(ellipse 200px 80px at 50% 100%, rgba(201,168,76,.05) 0%, transparent 60%)
                 `,
               }} />
               <div style={{
                 position: "absolute", bottom: 0, left: 0, right: 0,
-                padding: "1.2rem", background: "linear-gradient(transparent, rgba(13,12,10,.9))",
+                padding: "1.5rem", background: "linear-gradient(transparent, rgba(13,12,10,.95))",
                 textAlign: "center",
               }}>
-                <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".62rem",
-                  letterSpacing: ".2em", color: T.gold }}>
+                <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".65rem",
+                  letterSpacing: ".2em", color: T.gold, fontWeight: 600 }}>
                   PROFESSOR OF PHILOSOPHY
                 </div>
-                <div style={{ fontFamily: "'Noto Serif Bengali', serif", fontSize: ".85rem",
-                  color: T.marble, marginTop: ".3rem", opacity: .8 }}>
+                <div style={{ fontFamily: "'Noto Serif Bengali', serif", fontSize: ".9rem",
+                  color: T.marble, marginTop: ".4rem", opacity: .85, fontWeight: 400 }}>
                   জাহাঙ্গীরনগর বিশ্ববিদ্যালয়
                 </div>
               </div>
@@ -398,8 +460,9 @@ const Hero = () => {
             <div style={{
               display: "grid", gridTemplateColumns: "repeat(3,1fr)",
               gap: "1px", background: "rgba(201,168,76,.2)",
-              border: "1px solid rgba(201,168,76,.2)",
+              border: "1px solid rgba(201,168,76,.25)",
               width: "100%",
+              boxShadow: "0 16px 40px rgba(0,0,0,.3)",
             }}>
               {[
                 { n: "25+", l: "Books\nPublished" },
@@ -407,14 +470,15 @@ const Hero = () => {
                 { n: "11+", l: "Theses\nSupervised" },
               ].map(({ n, l }) => (
                 <div key={n} style={{
-                  padding: "1.2rem .8rem", textAlign: "center",
-                  background: "rgba(13,12,10,.7)",
+                  padding: "1.4rem .8rem", textAlign: "center",
+                  background: "rgba(13,12,10,.8)",
+                  backdropFilter: "blur(10px)",
                 }}>
-                  <div style={{ fontFamily: "'Cinzel', serif", fontSize: "1.8rem",
-                    color: T.gold, lineHeight: 1 }}>{n}</div>
-                  <div style={{ fontSize: ".65rem", color: T.marble, opacity: .7,
-                    letterSpacing: ".1em", marginTop: ".4rem",
-                    whiteSpace: "pre-line", lineHeight: 1.4 }}>{l}</div>
+                  <div style={{ fontFamily: "'Cinzel', serif", fontSize: "2rem",
+                    color: T.gold, lineHeight: 1, fontWeight: 700 }}>{n}</div>
+                  <div style={{ fontSize: ".68rem", color: T.marble, opacity: .75,
+                    letterSpacing: ".1em", marginTop: ".5rem",
+                    whiteSpace: "pre-line", lineHeight: 1.5, fontWeight: 400 }}>{l}</div>
                 </div>
               ))}
             </div>
@@ -442,22 +506,24 @@ const Hero = () => {
 };
 
 /* ─────────────────────────────────────────────
-   REFLECTION CORRIDOR (NEW)
+   REFLECTION CORRIDOR
 ───────────────────────────────────────────── */
 const ReflectionCorridor = () => (
   <section style={{
-    padding: "6rem 2rem",
-    background: "linear-gradient(180deg, transparent 0%, rgba(201,168,76,.02) 100%)",
+    padding: "7rem 2rem",
+    background: "linear-gradient(180deg, transparent 0%, rgba(201,168,76,.025) 50%, transparent 100%)",
     textAlign: "center",
   }}>
     <div style={{ maxWidth: 900, margin: "0 auto" }}>
       <div className="fade-in">
         <p className="bn" style={{
-          fontSize: "clamp(1.1rem, 2.5vw, 1.45rem)",
-          lineHeight: 2,
+          fontSize: "clamp(1.15rem, 2.8vw, 1.55rem)",
+          lineHeight: 2.1,
           color: T.marble,
-          marginBottom: "2.5rem",
+          marginBottom: "2.8rem",
           fontStyle: "italic",
+          fontWeight: 400,
+          letterSpacing: ".01em",
         }}>
           মানুষ জ্ঞান চায়,<br />
           কিন্তু তার চেয়েও বেশি চায়<br />
@@ -465,11 +531,12 @@ const ReflectionCorridor = () => (
         </p>
 
         <p className="bn" style={{
-          fontSize: "clamp(1rem, 2vw, 1.25rem)",
-          lineHeight: 1.9,
+          fontSize: "clamp(1.05rem, 2.2vw, 1.35rem)",
+          lineHeight: 2,
           color: T.goldD,
-          marginBottom: "2.5rem",
+          marginBottom: "2.8rem",
           fontStyle: "italic",
+          fontWeight: 400,
         }}>
           দর্শন সেই প্রশ্নের নীরব সঙ্গী,<br />
           যার কোনো দ্রুত উত্তর নেই।
@@ -478,11 +545,13 @@ const ReflectionCorridor = () => (
         <div className="divider" />
 
         <p style={{
-          fontSize: "clamp(.95rem, 1.8vw, 1.1rem)",
-          lineHeight: 1.8,
+          fontSize: "clamp(1rem, 1.9vw, 1.2rem)",
+          lineHeight: 1.9,
           color: T.marble,
-          opacity: .8,
+          opacity: .85,
           fontStyle: "italic",
+          fontWeight: 300,
+          letterSpacing: ".01em",
         }}>
           Philosophy does not rush to answer.<br />
           It teaches us how to remain sincere<br />
@@ -506,16 +575,16 @@ const TeachersEthos = () => (
     </div>
 
     <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-      <div className="fade-in" style={{ textAlign: "center", marginBottom: "4rem" }}>
+      <div className="fade-in" style={{ textAlign: "center", marginBottom: "4.5rem" }}>
         <h2 className="sec-title">Teacher's Ethos</h2>
         <div className="divider" />
-        <div className="bn" style={{ fontSize: "1.1rem", color: T.goldD, marginTop: ".5rem" }}>
+        <div className="bn" style={{ fontSize: "1.15rem", color: T.goldD, marginTop: ".6rem", fontWeight: 400 }}>
           শিক্ষকের নৈতিক দর্শন
         </div>
       </div>
 
       <div className="fade-in" style={{
-        display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3rem",
+        display: "grid", gridTemplateColumns: "1fr 1fr", gap: "3.5rem",
         maxWidth: 1000, margin: "0 auto",
       }}>
         {[
@@ -524,15 +593,19 @@ const TeachersEthos = () => (
           "শ্রেণিকক্ষ আমার কাছে ক্ষমতার জায়গা নয়—এটি সংলাপ, বিনয় ও সহশিক্ষার একটি পবিত্র পরিসর।",
           "একজন শিক্ষকের প্রকৃত সাফল্য তখনই আসে যখন শিষ্য নিজের চিন্তায় শিক্ষককে অতিক্রম করতে পারে।",
         ].map((text, i) => (
-          <div key={i} className="fade-in" style={{
-            padding: "2rem",
-            border: `1px solid rgba(201,168,76,.15)`,
-            background: "rgba(201,168,76,.03)",
+          <div key={i} className="fade-in card-hover" style={{
+            padding: "2.2rem",
+            border: `1px solid rgba(201,168,76,.18)`,
+            background: "rgba(201,168,76,.04)",
+            backdropFilter: "blur(8px)",
+            animation: `float-up .8s ease forwards ${i * 0.15}s`,
           }}>
             <p className="bn" style={{
-              fontSize: "1rem",
-              lineHeight: 1.8,
+              fontSize: "1.02rem",
+              lineHeight: 1.85,
               color: T.marble,
+              fontWeight: 400,
+              letterSpacing: ".01em",
             }}>
               {text}
             </p>
@@ -544,7 +617,7 @@ const TeachersEthos = () => (
 );
 
 /* ─────────────────────────────────────────────
-   ABOUT
+   ABOUT SECTION
 ───────────────────────────────────────────── */
 const About = () => (
   <section id="about" style={{ padding: "8rem 2rem", position: "relative" }}>
@@ -556,16 +629,16 @@ const About = () => (
     </div>
 
     <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-      <div className="fade-in" style={{ textAlign: "center", marginBottom: "4rem" }}>
+      <div className="fade-in" style={{ textAlign: "center", marginBottom: "4.5rem" }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center",
-          gap: "1.5rem", marginBottom: "1rem" }}>
+          gap: "1.5rem", marginBottom: "1.2rem" }}>
           <div style={{ width: 60, height: 1, background: `linear-gradient(90deg,transparent,${T.gold})` }} />
           <CornerMotif /><CornerMotif flip />
           <div style={{ width: 60, height: 1, background: `linear-gradient(90deg,${T.gold},transparent)` }} />
         </div>
         <h2 className="sec-title">The Scholar</h2>
         <div className="divider" />
-        <div className="bn" style={{ fontSize: "1.1rem", color: T.goldD, marginTop: ".5rem" }}>
+        <div className="bn" style={{ fontSize: "1.1rem", color: T.goldD, marginTop: ".6rem", fontWeight: 400 }}>
           পণ্ডিত পরিচিতি
         </div>
       </div>
@@ -575,39 +648,42 @@ const About = () => (
       }}>
         {/* Biography */}
         <div>
-          <p style={{ fontSize: "clamp(1.05rem, 1.5vw, 1.2rem)", lineHeight: 1.95,
-            color: T.marble, marginBottom: "1.8rem" }}>
-            <strong style={{ color: T.gold }}>Dr. Md. Sowkot Hossain</strong> is a Professor
+          <p style={{ fontSize: "clamp(1.08rem, 1.6vw, 1.25rem)", lineHeight: 2,
+            color: T.marble, marginBottom: "2rem", fontWeight: 400 }}>
+            <strong style={{ color: T.gold, fontWeight: 600 }}>Dr. Md. Sowkot Hossain</strong> is a Professor
             of Philosophy at Jahangirnagar University, where his scholarship bridges the
             ancient and the modern — from Platonic idealism to Islamic aesthetics,
             from classical logic to the philosophy of literature.
           </p>
-          <p style={{ fontSize: "1.05rem", lineHeight: 1.9, color: T.marble, marginBottom: "1.8rem" }}>
+          <p style={{ fontSize: "1.08rem", lineHeight: 1.95, color: T.marble, marginBottom: "2rem", fontWeight: 400 }}>
             Born on April 18, 1970, in the village of Maghia, Bagerhat, Bangladesh,
             he completed his B.A. and M.A. at the University of Dhaka before earning
             his M.Phil. (2006) and Ph.D. (2009) from Jahangirnagar University.
           </p>
-          <p style={{ fontSize: "1.05rem", lineHeight: 1.9, color: T.marble }}>
+          <p style={{ fontSize: "1.08rem", lineHeight: 1.95, color: T.marble, fontWeight: 400 }}>
             His four-volume history of Western philosophy and individual studies of
             Plato, Aristotle, Kant, Hume, Al-Farabi, Al-Ghazali, and Ibn Rushd
             establish him as one of Bangladesh's foremost philosophical voices.
           </p>
 
-          <div style={{ marginTop: "2.5rem" }}>
-            <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".68rem",
-              letterSpacing: ".2em", color: T.gold, marginBottom: "1rem" }}>
+          <div style={{ marginTop: "3rem" }}>
+            <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".7rem",
+              letterSpacing: ".2em", color: T.gold, marginBottom: "1.2rem", fontWeight: 600 }}>
               RESEARCH INTERESTS
             </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: ".6rem" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: ".7rem" }}>
               {["Aesthetics", "Platonic Philosophy", "Religious Ethics",
                 "Philosophy of Literature", "Islamic Philosophy",
                 "History of Western Philosophy", "Theology"].map(tag => (
                 <span key={tag} style={{
-                  padding: ".35rem .9rem",
-                  border: `1px solid rgba(201,168,76,.3)`,
-                  fontSize: ".78rem", color: T.marble,
+                  padding: ".4rem 1rem",
+                  border: `1px solid rgba(201,168,76,.35)`,
+                  fontSize: ".8rem", color: T.marble,
                   fontFamily: "'Cinzel', serif", letterSpacing: ".1em",
-                  background: "rgba(201,168,76,.04)",
+                  background: "rgba(201,168,76,.05)",
+                  transition: "all .25s",
+                  cursor: "default",
+                  fontWeight: 400,
                 }}>{tag}</span>
               ))}
             </div>
@@ -615,9 +691,10 @@ const About = () => (
         </div>
 
         {/* CV Highlights */}
-        <div className="geo-border" style={{ padding: "2.5rem", background: "rgba(201,168,76,.03)" }}>
-          <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".68rem",
-            letterSpacing: ".2em", color: T.gold, marginBottom: "1.8rem" }}>
+        <div className="geo-border card-hover" style={{ padding: "2.8rem", background: "rgba(201,168,76,.04)",
+          backdropFilter: "blur(8px)" }}>
+          <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".7rem",
+            letterSpacing: ".2em", color: T.gold, marginBottom: "2rem", fontWeight: 600 }}>
             CURRICULUM VITAE
           </div>
 
@@ -633,13 +710,13 @@ const About = () => (
           ].map(({ l, v }) => (
             <div key={l} style={{
               display: "grid", gridTemplateColumns: "110px 1fr",
-              gap: "1rem", padding: ".75rem 0",
-              borderBottom: "1px solid rgba(201,168,76,.1)",
-              fontSize: ".9rem",
+              gap: "1.2rem", padding: ".9rem 0",
+              borderBottom: "1px solid rgba(201,168,76,.12)",
+              fontSize: ".92rem",
             }}>
               <span style={{ color: T.goldD, fontFamily: "'Cinzel', serif",
-                fontSize: ".65rem", letterSpacing: ".1em", paddingTop: "2px" }}>{l}</span>
-              <span style={{ color: T.marble, lineHeight: 1.5 }}>{v}</span>
+                fontSize: ".68rem", letterSpacing: ".1em", paddingTop: "3px", fontWeight: 600 }}>{l}</span>
+              <span style={{ color: T.marble, lineHeight: 1.6, fontWeight: 400 }}>{v}</span>
             </div>
           ))}
         </div>
@@ -683,62 +760,71 @@ const Works = () => {
   return (
     <section id="works" style={{
       padding: "8rem 2rem",
-      background: "linear-gradient(180deg, transparent 0%, rgba(201,168,76,.025) 50%, transparent 100%)",
+      backgroundImage: `url('${ASSETS.worksBg}')`,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundAttachment: "fixed",
+      position: "relative",
     }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <div className="fade-in" style={{ textAlign: "center", marginBottom: "3rem" }}>
+      <div style={{ position: "absolute", inset: 0, background: "rgba(13,12,10,.72)", zIndex: 0 }} />
+
+      <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
+        <div className="fade-in" style={{ textAlign: "center", marginBottom: "3.5rem" }}>
           <h2 className="sec-title">Published Works</h2>
           <div className="divider" />
-          <div className="bn" style={{ fontSize: "1.05rem", color: T.goldD, marginTop: ".5rem" }}>
+          <div className="bn" style={{ fontSize: "1.1rem", color: T.goldD, marginTop: ".6rem", fontWeight: 400 }}>
             প্রকাশিত গ্রন্থ
           </div>
         </div>
 
         <div className="fade-in" style={{
-          display: "flex", gap: ".8rem", flexWrap: "wrap",
-          justifyContent: "center", marginBottom: "3rem",
+          display: "flex", gap: ".9rem", flexWrap: "wrap",
+          justifyContent: "center", marginBottom: "3.5rem",
         }}>
           {cats.map(c => (
             <button key={c} onClick={() => setFilter(c)} style={{
-              fontFamily: "'Cinzel', serif", fontSize: ".62rem",
+              fontFamily: "'Cinzel', serif", fontSize: ".65rem",
               letterSpacing: ".14em",
-              padding: ".4rem 1rem",
+              padding: ".5rem 1.2rem",
               background: filter === c ? T.gold : "transparent",
               color: filter === c ? T.ink : T.marble,
-              border: `1px solid ${filter === c ? T.gold : "rgba(201,168,76,.3)"}`,
-              cursor: "pointer", transition: "all .25s",
+              border: `1px solid ${filter === c ? T.gold : "rgba(201,168,76,.35)"}`,
+              cursor: "pointer", transition: "all .25s cubic-bezier(.25,.46,.45,.94)",
+              fontWeight: filter === c ? 700 : 400,
             }}>{c}</button>
           ))}
         </div>
 
         <div style={{
           display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(280px,1fr))",
-          gap: "1.5rem",
+          gridTemplateColumns: "repeat(auto-fill, minmax(300px,1fr))",
+          gap: "1.8rem",
         }}>
           {shown.map((book, i) => (
             <div key={book.en} className="card-hover fade-in geo-border" style={{
-              padding: "1.8rem", background: "rgba(201,168,76,.03)",
+              padding: "2rem", background: "rgba(201,168,76,.05)",
+              backdropFilter: "blur(10px)",
               position: "relative", overflow: "hidden",
+              animation: `float-up .6s ease forwards ${i * 0.08}s`,
             }}>
               <div style={{
-                position: "absolute", top: 0, left: 0, right: 0, height: "2px",
+                position: "absolute", top: 0, left: 0, right: 0, height: "3px",
                 background: `linear-gradient(90deg, ${catColors[book.cat] || T.goldD}, transparent)`,
               }} />
 
-              <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".58rem",
+              <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".62rem",
                 letterSpacing: ".2em", color: catColors[book.cat] || T.goldD,
-                marginBottom: ".8rem" }}>{book.cat.toUpperCase()}</div>
+                marginBottom: "1rem", fontWeight: 600 }}>{book.cat.toUpperCase()}</div>
 
-              <div className="bn" style={{ fontSize: "1rem", color: T.gold,
-                lineHeight: 1.5, marginBottom: ".5rem" }}>{book.bn}</div>
+              <div className="bn" style={{ fontSize: "1.05rem", color: T.gold,
+                lineHeight: 1.6, marginBottom: ".6rem", fontWeight: 500 }}>{book.bn}</div>
 
-              <div style={{ fontSize: ".88rem", color: T.marble, lineHeight: 1.55,
-                marginBottom: "1rem", fontStyle: "italic" }}>{book.en}</div>
+              <div style={{ fontSize: ".92rem", color: T.marble, lineHeight: 1.65,
+                marginBottom: "1.2rem", fontStyle: "italic", fontWeight: 400 }}>{book.en}</div>
 
               <div style={{ display: "flex", justifyContent: "space-between",
-                fontSize: ".72rem", color: T.marble, opacity: .55,
-                fontFamily: "'Cinzel', serif", letterSpacing: ".1em" }}>
+                fontSize: ".75rem", color: T.marble, opacity: .6,
+                fontFamily: "'Cinzel', serif", letterSpacing: ".1em", fontWeight: 400 }}>
                 <span>{book.pub}</span>
                 <span>{book.yr}</span>
               </div>
@@ -772,28 +858,35 @@ const Research = () => {
   const [tab, setTab] = useState("articles");
 
   return (
-    <section id="research" style={{ padding: "8rem 2rem" }}>
-      <div style={{ maxWidth: 1100, margin: "0 auto" }}>
-        <div className="fade-in" style={{ textAlign: "center", marginBottom: "3.5rem" }}>
+    <section id="research" style={{ padding: "8rem 2rem", position: "relative" }}>
+      <div style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}>
+        <div style={{ position: "absolute", right: "-10%", top: "20%", opacity: .04 }}>
+          <IslamicMedallion size={400} />
+        </div>
+      </div>
+
+      <div style={{ maxWidth: 1100, margin: "0 auto", position: "relative", zIndex: 1 }}>
+        <div className="fade-in" style={{ textAlign: "center", marginBottom: "4rem" }}>
           <h2 className="sec-title">Research & Publications</h2>
           <div className="divider" />
-          <div className="bn" style={{ fontSize: "1.05rem", color: T.goldD, marginTop: ".5rem" }}>
+          <div className="bn" style={{ fontSize: "1.1rem", color: T.goldD, marginTop: ".6rem", fontWeight: 400 }}>
             গবেষণা ও প্রকাশনা
           </div>
         </div>
 
         <div className="fade-in" style={{
-          display: "flex", gap: "2rem", borderBottom: `1px solid rgba(201,168,76,.2)`,
-          marginBottom: "2.5rem", paddingBottom: "0", flexWrap: "wrap",
+          display: "flex", gap: "2.5rem", borderBottom: `1px solid rgba(201,168,76,.2)`,
+          marginBottom: "3rem", paddingBottom: "0", flexWrap: "wrap",
         }}>
           {["articles", "seminars"].map(t => (
             <button key={t} onClick={() => setTab(t)} style={{
-              fontFamily: "'Cinzel', serif", fontSize: ".68rem",
+              fontFamily: "'Cinzel', serif", fontSize: ".7rem",
               letterSpacing: ".18em", textTransform: "uppercase",
               background: "transparent", border: "none", cursor: "pointer",
               color: tab === t ? T.gold : T.marble,
               borderBottom: tab === t ? `2px solid ${T.gold}` : "2px solid transparent",
-              paddingBottom: "1rem", transition: "all .3s",
+              paddingBottom: "1.2rem", transition: "all .3s cubic-bezier(.25,.46,.45,.94)",
+              fontWeight: tab === t ? 600 : 400,
             }}>
               {t === "articles" ? "Journal Articles" : "Seminars"}
             </button>
@@ -807,42 +900,46 @@ const Research = () => {
               {articles.map((a, i) => (
                 <div key={i} style={{
                   display: "grid", gridTemplateColumns: "auto 1fr auto",
-                  gap: "1.5rem", alignItems: "start",
-                  padding: "1.4rem 1.8rem",
+                  gap: "1.8rem", alignItems: "start",
+                  padding: "1.6rem 2rem",
                   background: T.ink,
-                  transition: "background .25s",
+                  transition: "all .25s cubic-bezier(.25,.46,.45,.94)",
+                  cursor: "pointer",
                 }}
-                  onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.background = "rgba(201,168,76,.04)"}
+                  onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.background = "rgba(201,168,76,.05)"}
                   onMouseLeave={e => (e.currentTarget as HTMLDivElement).style.background = T.ink}
                 >
-                  <div style={{ fontFamily: "'Cinzel', serif", fontSize: "1.1rem",
-                    color: T.goldD, paddingTop: "2px", minWidth: "28px",
-                    textAlign: "right" }}>{String(i + 1).padStart(2, "0")}.</div>
+                  <div style={{ fontFamily: "'Cinzel', serif", fontSize: "1.15rem",
+                    color: T.goldD, paddingTop: "2px", minWidth: "32px",
+                    textAlign: "right", fontWeight: 600 }}>{String(i + 1).padStart(2, "0")}.</div>
                   <div>
-                    <div style={{ fontSize: ".95rem", color: T.marble, lineHeight: 1.6,
-                      marginBottom: ".3rem" }}>{a.title}</div>
-                    <div style={{ fontSize: ".75rem", color: T.goldD, fontStyle: "italic",
-                      opacity: .8 }}>{a.journal}</div>
+                    <div style={{ fontSize: ".98rem", color: T.marble, lineHeight: 1.7,
+                      marginBottom: ".4rem", fontWeight: 400 }}>{a.title}</div>
+                    <div style={{ fontSize: ".78rem", color: T.goldD, fontStyle: "italic",
+                      opacity: .8, fontWeight: 400 }}>{a.journal}</div>
                   </div>
-                  <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".72rem",
-                    color: T.goldD, whiteSpace: "nowrap" }}>{a.yr}</div>
+                  <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".75rem",
+                    color: T.goldD, whiteSpace: "nowrap", fontWeight: 600 }}>{a.yr}</div>
                 </div>
               ))}
             </div>
           ) : (
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.2rem" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1.5rem" }}>
               {seminars.map((s, i) => (
-                <div key={i} style={{
-                  padding: "1.8rem", background: "rgba(201,168,76,.03)",
+                <div key={i} className="card-hover" style={{
+                  padding: "2rem", background: "rgba(201,168,76,.04)",
+                  backdropFilter: "blur(8px)",
+                  border: "1px solid rgba(201,168,76,.15)",
+                  animation: `float-up .6s ease forwards ${i * 0.1}s`,
                 }}>
-                  <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".6rem",
-                    letterSpacing: ".2em", color: T.gold, marginBottom: ".8rem" }}>
+                  <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".65rem",
+                    letterSpacing: ".2em", color: T.gold, marginBottom: "1rem", fontWeight: 600 }}>
                     {s.date}
                   </div>
-                  <div style={{ fontSize: ".95rem", color: T.marble, lineHeight: 1.65,
-                    marginBottom: ".8rem" }}>{s.title}</div>
-                  <div style={{ fontSize: ".75rem", color: T.goldD, opacity: .7,
-                    fontStyle: "italic" }}>{s.venue}</div>
+                  <div style={{ fontSize: ".98rem", color: T.marble, lineHeight: 1.7,
+                    marginBottom: "1rem", fontWeight: 400 }}>{s.title}</div>
+                  <div style={{ fontSize: ".78rem", color: T.goldD, opacity: .75,
+                    fontStyle: "italic", fontWeight: 400 }}>{s.venue}</div>
                 </div>
               ))}
             </div>
@@ -867,63 +964,74 @@ const wisdomQuotes = [
 
 const WisdomWall = () => (
   <section id="wisdom" style={{
-    padding: "6rem 2rem",
-    background: "linear-gradient(180deg,rgba(201,168,76,.04) 0%,transparent 100%)",
+    padding: "7rem 2rem",
+    backgroundImage: `url('${ASSETS.wisdomBg}')`,
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundAttachment: "fixed",
     overflow: "hidden",
     position: "relative",
   }}>
-    <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+    <div style={{ position: "absolute", inset: 0, background: "rgba(13,12,10,.68)", zIndex: 0 }} />
+
+    <div style={{ textAlign: "center", marginBottom: "3.5rem", position: "relative", zIndex: 1 }}>
       <div className="fade-in">
         <h2 className="sec-title">Wisdom Wall</h2>
         <div className="divider" />
-        <div className="bn" style={{ fontSize: "1.05rem", color: T.goldD, marginTop: ".5rem" }}>
+        <div className="bn" style={{ fontSize: "1.1rem", color: T.goldD, marginTop: ".6rem", fontWeight: 400 }}>
           প্রজ্ঞার দেয়াল
         </div>
       </div>
     </div>
 
-    <div style={{ overflow: "hidden", marginBottom: "1.5rem", maxWidth: 1100, margin: "0 auto" }}>
+    <div style={{ overflow: "hidden", marginBottom: "2rem", maxWidth: 1100, margin: "0 auto 2rem",
+      position: "relative", zIndex: 1 }}>
       <div style={{
-        display: "flex", gap: "3rem", width: "max-content",
-        animation: "scroll-left 40s linear infinite",
+        display: "flex", gap: "3.5rem", width: "max-content",
+        animation: "scroll-left 45s linear infinite",
       }}>
         {[...wisdomQuotes, ...wisdomQuotes].map((q, i) => (
           <div key={i} style={{
-            minWidth: "340px", padding: "1.8rem 2rem",
-            border: `1px solid rgba(201,168,76,.2)`,
-            background: "rgba(201,168,76,.03)",
+            minWidth: "360px", padding: "2rem 2.2rem",
+            border: `1px solid rgba(201,168,76,.25)`,
+            background: "rgba(201,168,76,.05)",
+            backdropFilter: "blur(12px)",
             flexShrink: 0,
+            transition: "all .3s",
           }}>
-            <div style={{ fontSize: "1.05rem", lineHeight: 1.75,
-              color: T.marble, marginBottom: ".8rem",
+            <div style={{ fontSize: "1.1rem", lineHeight: 1.8,
+              color: T.marble, marginBottom: ".9rem",
               fontFamily: q.bn ? "'Noto Serif Bengali', serif" : undefined,
               fontStyle: q.en ? "italic" : undefined,
+              fontWeight: 400,
             }}>{q.en || q.bn}</div>
-            <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".62rem",
-              letterSpacing: ".14em", color: T.goldD }}>{q.src}</div>
+            <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".65rem",
+              letterSpacing: ".14em", color: T.goldD, fontWeight: 500 }}>{q.src}</div>
           </div>
         ))}
       </div>
     </div>
 
     <div className="fade-in" style={{
-      maxWidth: 800, margin: "4rem auto 0", padding: "0 2rem",
-      textAlign: "center",
+      maxWidth: 850, margin: "4rem auto 0", padding: "0 2rem",
+      textAlign: "center", position: "relative", zIndex: 1,
     }}>
-      <div style={{ fontSize: "5rem", lineHeight: .8, color: T.goldD,
-        fontFamily: "'Cormorant Garamond', serif", marginBottom: ".5rem" }}>"</div>
+      <div style={{ fontSize: "5.5rem", lineHeight: .7, color: T.goldD,
+        fontFamily: "'Cormorant Garamond', serif", marginBottom: ".8rem", opacity: .9 }}>"</div>
       <blockquote style={{
-        fontSize: "clamp(1.2rem, 2vw, 1.55rem)",
-        lineHeight: 1.8,
+        fontSize: "clamp(1.25rem, 2.2vw, 1.65rem)",
+        lineHeight: 1.9,
         color: T.marble,
         fontStyle: "italic",
-        marginBottom: "1.5rem",
+        marginBottom: "2rem",
+        fontWeight: 400,
+        letterSpacing: ".01em",
       }}>
         Philosophy is not the possession of truth, but the love of wisdom — a perpetual
         journey across the landscapes of reason and faith.
       </blockquote>
-      <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".68rem",
-        letterSpacing: ".22em", color: T.gold }}>
+      <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".7rem",
+        letterSpacing: ".22em", color: T.gold, fontWeight: 600 }}>
         — DR. MD. SOWKOT HOSSAIN
       </div>
     </div>
@@ -939,34 +1047,37 @@ const Contact = () => (
     background: "linear-gradient(180deg, transparent 0%, rgba(201,168,76,.03) 100%)",
   }}>
     <div style={{ maxWidth: 900, margin: "0 auto", textAlign: "center" }}>
-      <div className="fade-in" style={{ marginBottom: "3.5rem" }}>
-        <div style={{ display: "inline-block", marginBottom: "1.5rem" }}>
-          <IslamicMedallion size={80} opacity={0.5} />
+      <div className="fade-in" style={{ marginBottom: "4rem" }}>
+        <div style={{ display: "inline-block", marginBottom: "1.8rem" }}>
+          <IslamicMedallion size={90} opacity={0.55} />
         </div>
         <h2 className="sec-title">Connect</h2>
         <div className="divider" />
-        <div className="bn" style={{ fontSize: "1.05rem", color: T.goldD, marginTop: ".5rem" }}>
+        <div className="bn" style={{ fontSize: "1.1rem", color: T.goldD, marginTop: ".6rem", fontWeight: 400 }}>
           যোগাযোগ
         </div>
       </div>
 
-      <div className="fade-in geo-border" style={{
-        padding: "4rem 2rem", background: "rgba(201,168,76,.03)",
+      <div className="fade-in geo-border card-hover" style={{
+        padding: "4.5rem 2.5rem", background: "rgba(201,168,76,.04)",
+        backdropFilter: "blur(12px)",
         position: "relative", overflow: "hidden",
       }}>
         <div style={{ position: "absolute", top: 0, left: 0, opacity: .4 }}><CornerMotif /></div>
         <div style={{ position: "absolute", top: 0, right: 0, opacity: .4 }}><CornerMotif flip /></div>
 
-        <div style={{ fontFamily: "'Cinzel', serif", fontSize: "1.1rem",
-          letterSpacing: ".15em", color: T.ivory, marginBottom: ".5rem", position: "relative", zIndex: 1 }}>
+        <div style={{ fontFamily: "'Cinzel', serif", fontSize: "1.2rem",
+          letterSpacing: ".15em", color: T.ivory, marginBottom: ".6rem", position: "relative", zIndex: 1,
+          fontWeight: 700 }}>
           DR. MD. SOWKOT HOSSAIN
         </div>
-        <div className="bn" style={{ fontSize: "1.1rem", color: T.goldD, marginBottom: "2.5rem", position: "relative", zIndex: 1 }}>
+        <div className="bn" style={{ fontSize: "1.2rem", color: T.goldD, marginBottom: "3rem", position: "relative", zIndex: 1,
+          fontWeight: 500 }}>
           ড. মো. সওকত হোসেন
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem",
-          marginBottom: "2.5rem", textAlign: "left", position: "relative", zIndex: 1 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2.2rem",
+          marginBottom: "3rem", textAlign: "left", position: "relative", zIndex: 1 }}>
           {[
             { l: "Academic Position", v: "Professor, Department of Philosophy" },
             { l: "Institution", v: "Jahangirnagar University, Savar, Dhaka-1342" },
@@ -974,39 +1085,20 @@ const Contact = () => (
             { l: "Phone", v: "+88 0171-5046170" },
           ].map(({ l, v }) => (
             <div key={l} style={{
-              padding: "1.2rem",
-              border: "1px solid rgba(201,168,76,.15)",
-              background: "rgba(13,12,10,.4)",
+              padding: "1.4rem",
+              border: "1px solid rgba(201,168,76,.18)",
+              background: "rgba(13,12,10,.5)",
+              backdropFilter: "blur(8px)",
             }}>
-              <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".58rem",
-                letterSpacing: ".18em", color: T.goldD, marginBottom: ".5rem" }}>{l}</div>
-              <div style={{ fontSize: ".9rem", color: T.marble, lineHeight: 1.5 }}>{v}</div>
+              <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".62rem",
+                letterSpacing: ".18em", color: T.goldD, marginBottom: ".6rem", fontWeight: 600 }}>{l}</div>
+              <div style={{ fontSize: ".95rem", color: T.marble, lineHeight: 1.6, fontWeight: 400 }}>{v}</div>
             </div>
           ))}
         </div>
 
-        <a href="mailto:sowkot.hossain@juniv.edu" style={{
-          display: "inline-block",
-          fontFamily: "'Cinzel', serif", fontSize: ".72rem",
-          letterSpacing: ".18em", textDecoration: "none",
-          padding: ".9rem 2.5rem",
-          background: T.gold, color: T.ink, fontWeight: 700,
-          transition: "all .3s",
-          position: "relative", zIndex: 1,
-          cursor: "pointer",
-        }}
-          onMouseEnter={e => {
-            const target = e.target as HTMLAnchorElement;
-            target.style.background = T.goldL;
-            target.style.transform = "translateY(-2px)";
-            target.style.boxShadow = `0 8px 28px rgba(201,168,76,.3)`;
-          }}
-          onMouseLeave={e => {
-            const target = e.target as HTMLAnchorElement;
-            target.style.background = T.gold;
-            target.style.transform = "none";
-            target.style.boxShadow = "none";
-          }}>
+        <a href="mailto:sowkot.hossain@juniv.edu" className="btn-primary"
+          style={{ position: "relative", zIndex: 1 }}>
           SEND AN EMAIL
         </a>
       </div>
@@ -1019,24 +1111,24 @@ const Contact = () => (
 ───────────────────────────────────────────── */
 const Footer = () => (
   <footer style={{
-    padding: "3rem 2rem",
-    borderTop: "1px solid rgba(201,168,76,.15)",
+    padding: "3.5rem 2rem",
+    borderTop: "1px solid rgba(201,168,76,.18)",
     display: "flex", justifyContent: "space-between", alignItems: "center",
-    flexWrap: "wrap", gap: "1rem",
+    flexWrap: "wrap", gap: "1.5rem",
     textAlign: "center",
   }}>
-    <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".62rem",
-      letterSpacing: ".18em", color: T.goldD, opacity: .7 }}>
+    <div style={{ fontFamily: "'Cinzel', serif", fontSize: ".65rem",
+      letterSpacing: ".18em", color: T.goldD, opacity: .75, fontWeight: 500 }}>
       © 2025 DR. MD. SOWKOT HOSSAIN · JAHANGIRNAGAR UNIVERSITY
     </div>
-    <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap", justifyContent: "center" }}>
+    <div style={{ display: "flex", gap: "2.5rem", flexWrap: "wrap", justifyContent: "center" }}>
       {["Department of Philosophy", "Jahangirnagar University"].map(l => (
-        <span key={l} style={{ fontFamily: "'Cinzel', serif", fontSize: ".58rem",
-          letterSpacing: ".12em", color: T.marble, opacity: .4 }}>{l}</span>
+        <span key={l} style={{ fontFamily: "'Cinzel', serif", fontSize: ".6rem",
+          letterSpacing: ".12em", color: T.marble, opacity: .45, fontWeight: 400 }}>{l}</span>
       ))}
     </div>
-    <div style={{ opacity: .3 }}>
-      <IslamicMedallion size={36} />
+    <div style={{ opacity: .35 }}>
+      <IslamicMedallion size={40} />
     </div>
   </footer>
 );
