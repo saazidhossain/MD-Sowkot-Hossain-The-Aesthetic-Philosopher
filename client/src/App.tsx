@@ -299,7 +299,7 @@ function useFadeIn() {
     }, { threshold: 0.12 });
     els.forEach(el => obs.observe(el));
     return () => obs.disconnect();
-  });
+  }, []);
 }
 
 /* ─────────────────────────────────────────────

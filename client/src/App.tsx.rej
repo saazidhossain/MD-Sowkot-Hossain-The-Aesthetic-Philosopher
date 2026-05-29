@@ -1,0 +1,11 @@
+--- App.tsx
++++ App.tsx
+@@ -299,7 +299,7 @@
+     }, { threshold: 0.12 });
+     els.forEach(el => obs.observe(el));
+     return () => obs.disconnect();
+-  });
++  }, []);
+ }
+
+ /* ─────────────────────────────────────────────
