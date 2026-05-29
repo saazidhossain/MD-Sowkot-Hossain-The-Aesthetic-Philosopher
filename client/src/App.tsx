@@ -962,6 +962,8 @@ const wisdomQuotes = [
   { bn: "দর্শন হলো সত্যের প্রেম।", src: "— প্লেটো" },
 ];
 
+const doubledWisdomQuotes = [...wisdomQuotes, ...wisdomQuotes];
+
 const WisdomWall = () => (
   <section id="wisdom" style={{
     padding: "7rem 2rem",
@@ -990,7 +992,7 @@ const WisdomWall = () => (
         display: "flex", gap: "3.5rem", width: "max-content",
         animation: "scroll-left 45s linear infinite",
       }}>
-        {[...wisdomQuotes, ...wisdomQuotes].map((q, i) => (
+        {doubledWisdomQuotes.map((q, i) => (
           <div key={i} style={{
             minWidth: "360px", padding: "2rem 2.2rem",
             border: `1px solid rgba(201,168,76,.25)`,
