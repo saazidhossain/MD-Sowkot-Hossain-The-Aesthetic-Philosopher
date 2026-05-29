@@ -28,7 +28,7 @@ html {
 body {
   background: var(--ink);
   color: var(--ivory);
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   overflow-x: hidden;
   line-height: 1.6;
   font-weight: 400;
@@ -136,7 +136,8 @@ body {
 }
 
 @keyframes pulse-glow {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.4;
     transform: scale(1);
   }
@@ -156,7 +157,8 @@ body {
 }
 
 @keyframes shimmer-line {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.5;
     width: 80px;
   }
@@ -167,7 +169,8 @@ body {
 }
 
 @keyframes glow-pulse {
-  0%, 100% {
+  0%,
+  100% {
     box-shadow: 0 0 20px rgba(201, 168, 76, 0.2);
   }
   50% {
@@ -194,7 +197,8 @@ body {
 }
 
 @keyframes breathe {
-  0%, 100% {
+  0%,
+  100% {
     opacity: 0.7;
     transform: scale(1);
   }
@@ -214,7 +218,8 @@ body {
 }
 
 @keyframes border-glow {
-  0%, 100% {
+  0%,
+  100% {
     border-color: rgba(201, 168, 76, 0.25);
     box-shadow: 0 0 0 rgba(201, 168, 76, 0.1);
   }
@@ -231,8 +236,9 @@ body {
 .fade-in {
   opacity: 0;
   transform: translateY(28px);
-  transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
-              transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  transition:
+    opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+    transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
 .fade-in.visible {
@@ -245,7 +251,7 @@ body {
 }
 
 .sec-title {
-  font-family: 'Cinzel', serif;
+  font-family: "Cinzel", serif;
   font-size: clamp(1.1rem, 2.5vw, 1.6rem);
   letter-spacing: 0.22em;
   text-transform: uppercase;
@@ -257,7 +263,7 @@ body {
 }
 
 .sec-title::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -8px;
   left: 0;
@@ -289,7 +295,7 @@ body {
 }
 
 .bn {
-  font-family: 'Noto Serif Bengali', serif;
+  font-family: "Noto Serif Bengali", serif;
 }
 
 .geo-border {
@@ -310,7 +316,7 @@ body {
 }
 
 .auline::after {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -2px;
   left: 0;
@@ -325,7 +331,13 @@ body {
 }
 
 .shimmer-text {
-  background: linear-gradient(90deg, var(--goldD) 0%, var(--goldL) 40%, var(--goldD) 60%, var(--goldL) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--goldD) 0%,
+    var(--goldL) 40%,
+    var(--goldD) 60%,
+    var(--goldL) 100%
+  );
   background-size: 200% auto;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -334,7 +346,7 @@ body {
 }
 
 .btn-primary {
-  font-family: 'Cinzel', serif;
+  font-family: "Cinzel", serif;
   font-size: 0.72rem;
   letter-spacing: 0.18em;
   text-decoration: none;
@@ -352,7 +364,7 @@ body {
 }
 
 .btn-primary::before {
-  content: '';
+  content: "";
   position: absolute;
   top: 0;
   left: -100%;
@@ -378,7 +390,7 @@ body {
 }
 
 .nav-link {
-  font-family: 'Cinzel', serif;
+  font-family: "Cinzel", serif;
   font-size: 0.68rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -390,7 +402,7 @@ body {
 }
 
 .nav-link::before {
-  content: '';
+  content: "";
   position: absolute;
   bottom: -4px;
   left: 0;
@@ -413,7 +425,7 @@ body {
   line-height: 0;
   vertical-align: -0.35em;
   color: var(--goldD);
-  font-family: 'Cinzel', serif;
+  font-family: "Cinzel", serif;
   opacity: 0.8;
 }
 
@@ -425,7 +437,7 @@ body {
 }
 
 .bg-image-overlay::before {
-  content: '';
+  content: "";
   position: absolute;
   inset: 0;
   background: rgba(13, 12, 10, 0.65);
@@ -498,8 +510,10 @@ body {
    ENHANCED FORM ELEMENTS
 ───────────────────────────────────────────── */
 
-input, textarea, select {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+input,
+textarea,
+select {
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-size: 1rem;
   padding: 0.8rem 1.2rem;
   border: 1px solid rgba(201, 168, 76, 0.25);
@@ -508,14 +522,17 @@ input, textarea, select {
   transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-input:focus, textarea:focus, select:focus {
+input:focus,
+textarea:focus,
+select:focus {
   outline: none;
   border-color: var(--gold);
   background: rgba(201, 168, 76, 0.08);
   box-shadow: 0 0 16px rgba(201, 168, 76, 0.15);
 }
 
-input::placeholder, textarea::placeholder {
+input::placeholder,
+textarea::placeholder {
   color: rgba(232, 224, 208, 0.4);
 }
 
@@ -538,20 +555,20 @@ a:hover {
 ───────────────────────────────────────────── */
 
 h1 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.1;
 }
 
 h2 {
-  font-family: 'Cinzel', serif;
+  font-family: "Cinzel", serif;
   font-weight: 600;
   letter-spacing: 0.1em;
 }
 
 h3 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-family: "Cormorant Garamond", Georgia, serif;
   font-weight: 600;
   letter-spacing: 0.05em;
 }
@@ -595,7 +612,8 @@ h3 {
     color: white;
   }
 
-  nav, footer {
+  nav,
+  footer {
     display: none;
   }
 }
