@@ -6,7 +6,6 @@ import { useState, useEffect, useRef } from "react";
 const T = {
   ink: "#0d0c0a",
   ivory: "#f5f0e8",
-  cream: "#ede6d6",
   gold: "#c9a84c",
   goldL: "#e8c96f",
   goldD: "#8a6a1f",
@@ -36,7 +35,6 @@ const GlobalStyle = () => (
     :root {
       --ink: ${T.ink};
       --ivory: ${T.ivory};
-      --cream: ${T.cream};
       --gold: ${T.gold};
       --goldL: ${T.goldL};
       --goldD: ${T.goldD};
